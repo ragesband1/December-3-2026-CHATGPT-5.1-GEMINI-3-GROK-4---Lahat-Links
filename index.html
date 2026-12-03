@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHATGPT 5.1 + GEMINI 3 + GROK 4 - Lahat Links</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a1a;color:white;padding:15px}
+h1{text-align:center;font-size:30px;margin:10px}
+h1 span{color:gold}
+#search{width:100%;padding:15px;border-radius:50px;border:none;font-size:16px;margin:10px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{border:none;padding:12px 18px;border-radius:50px;font-weight:bold;cursor:pointer;color:white}
+.b-chatgpt{background:#10a37f}.b-gemini{background:#4285f4}.b-grok{background:black;border:1px solid white}.b-all{background:gold;color:black}
+table{width:100%;border-collapse:collapse;background:#151530;border-radius:15px;overflow:hidden;margin:15px 0}
+th{background:#333;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid #333}
+a{color:#8ab4f8;font-weight:bold;text-decoration:none}
+a:hover{color:gold}
+.section{margin:20px 0;padding:15px;border-radius:15px}
+</style>
+</head>
+<body>
+<h1>🤖 <span>CHATGPT 5.1 + GEMINI 3 + GROK 4</span> - Lahat Links</h1>
+<p style="text-align:center">Search: "chatgpt" "gemini" "grok" "image" "voice" "api" "pricing"</p>
+<input id="search" placeholder="🔍 Search dito..." oninput="filterTable()">
+
+<div class="btns">
+<button class="b-all" onclick="showAll()">🌐 LAHAT</button>
+<button class="b-chatgpt" onclick="filterCat('ChatGPT 5.1')">ChatGPT 5.1</button>
+<button class="b-gemini" onclick="filterCat('Gemini 3')">Gemini 3</button>
+<button class="b-grok" onclick="filterCat('Grok 4')">Grok 4</button>
+<button style="background:#ff00ff" onclick="speakAI('Hello! Nandito na lahat ng ChatGPT, Gemini at Grok links mo!')">🗣️ AI VOICE</button>
+</div>
+
+<div id="content"></div>
+
+<script>
+let data = [
+// CHATGPT 5.1 - LAHAT
+["ChatGPT 5.1 App","ChatGPT 5.1","Main kausap, pang-Tagalog, pang-game","https://chatgpt.com"],
+["ChatGPT 5.1 - Chat","ChatGPT 5.1","Chat mismo","https://chatgpt.com/c/"],
+["ChatGPT 5.1 - Sora","ChatGPT 5.1","Text to Video, pang-trailer ng Lodi","https://sora.chatgpt.com"],
+["ChatGPT 5.1 - DALL-E / Image","ChatGPT 5.1","Gawa image ni Lodi","https://chatgpt.com"],
+["ChatGPT 5.1 - Voice","ChatGPT 5.1","Boses, kausap live","https://chatgpt.com"],
+["ChatGPT 5.1 - Codex","ChatGPT 5.1","Pang-coding","https://chatgpt.com/codex"],
+["ChatGPT 5.1 - Canvas","ChatGPT 5.1","Pang-sulat, pang-edit","https://chatgpt.com"],
+["ChatGPT 5.1 - Search","ChatGPT 5.1","AI Search","https://chatgpt.com"],
+["ChatGPT 5.1 - Operator","ChatGPT 5.1","AI Agent, sya gagawa ng task","https://chatgpt.com"],
+["ChatGPT 5.1 - API / Developer","ChatGPT 5.1","Pang-developer, API key","https://platform.openai.com"],
+["ChatGPT 5.1 - API Docs","ChatGPT 5.1","Docs ng GPT-5.1","https://platform.openai.com/docs/models/gpt-5.1"],
+["ChatGPT 5.1 - Pricing","ChatGPT 5.1","Presyo Free / Plus / Pro","https://openai.com/chatgpt/pricing"],
+["ChatGPT 5.1 - Android App","ChatGPT 5.1","App Android","https://play.google.com/store/apps/details?id=com.openai.chatgpt"],
+["ChatGPT 5.1 - iPhone App","ChatGPT 5.1","App iPhone","https://apps.apple.com/app/id6448311069"],
+["ChatGPT 5.1 - GPTs Store","ChatGPT 5.1","Custom GPTs, pwede ka gumawa ng Lodi GPT","https://chatgpt.com/gpts"],
+["ChatGPT 5.1 - Projects","ChatGPT 5.1","Organize chats mo","https://chatgpt.com"],
+
+// GEMINI 3 - LAHAT
+["Gemini 3 Pro","Gemini 3","Pinaka-malakas sa Gemini 3, pang-reasoning","https://gemini.google.com"],
+["Gemini 3 Flash","Gemini 3","Mabilis, pang-araw-araw","https://gemini.google.com"],
+["Gemini 3 Flash-Lite","Gemini 3","Pinaka-mura, pang-marami","https://gemini.google.com"],
+["Gemini 3 Deep Think","Gemini 3","Mode, pang-super hirap math","https://gemini.google.com"],
+["Gemini 3 Live","Gemini 3","Boses, live usap","https://gemini.google.com"],
+["Gemini 3 - Nano Banana","Gemini 3","Gawa / edit image","https://gemini.google.com"],
+["Gemini 3 - Notebook","Gemini 3","Research, podcast, quiz","https://notebook.google.com"],
+["Gemini 3 - AI Studio","Gemini 3","Try lahat ng model","https://aistudio.google.com"],
+["Gemini 3 - API Docs","Gemini 3","Developer docs","https://ai.google.dev"],
+["Gemini 3 - API Pricing","Gemini 3","Presyo API","https://ai.google.dev/gemini-api/docs/pricing"],
+["Gemini 3 - Gmail","Gemini 3","Email + AI","https://mail.google.com"],
+["Gemini 3 - Docs","Gemini 3","Sulat + AI","https://docs.google.com"],
+["Gemini 3 - Sheets","Gemini 3","Excel + AI","https://sheets.google.com"],
+["Gemini 3 - Slides","Gemini 3","Presentation + AI","https://slides.google.com"],
+["Gemini 3 - Drive","Gemini 3","Files + AI","https://drive.google.com"],
+["Gemini 3 - Meet","Gemini 3","Meeting notes","https://meet.google.com"],
+["Gemini 3 - Search AI Mode","Gemini 3","AI sa Google Search","https://google.com"],
+["Gemini 3 - Plans","Gemini 3","Presyo Free / Pro / Ultra","https://one.google.com/about/plans"],
+["Gemini 3 - Android","Gemini 3","App Android","https://play.google.com/store/apps/details?id=com.google.android.apps.bard"],
+["Gemini 3 - iPhone","Gemini 3","App iPhone","https://apps.apple.com/app/id6477489729"],
+["Gemini 3 - Gems","Gemini 3","Custom AI mo, pwede AI GF / AI Kaibigan","https://gemini.google.com"],
+
+// GROK 4 - LAHAT
+["Grok 4 App","Grok 4","Main kausap, sa X / Twitter","https://grok.com"],
+["Grok 4 - X / Twitter","Grok 4","Nasa loob ng X","https://x.com"],
+["Grok 4 - Chat","Grok 4","Chat mismo","https://grok.com"],
+["Grok 4 - Imagine","Grok 4","Gawa image / video","https://grok.com"],
+["Grok 4 - Voice","Grok 4","Boses, live","https://grok.com"],
+["Grok 4 - Build","Grok 4","Gawa game / app","https://grok.com"],
+["Grok 4 - Bot","Grok 4","AI Agent, tuloy-tuloy magtrabaho","https://grok.com"],
+["Grok 4 - API","Grok 4","Developer, API key","https://console.x.ai"],
+["Grok 4 - API Docs","Grok 4","Docs ng Grok 4","https://docs.x.ai"],
+["Grok 4 - Pricing","Grok 4","Presyo Free / Plus $8 / Premium $30","https://x.ai/pricing"],
+["Grok 4 - SuperGrok","Grok 4","Lumang pangalan ng paid plan","https://x.ai/pricing"],
+["Grok 4 - Android","Grok 4","App Android","https://play.google.com/store/apps/details?id=ai.x.grok"],
+["Grok 4 - iPhone","Grok 4","App iPhone","https://apps.apple.com/app/id1660844676"],
+["Grok 4 - xAI Site","Grok 4","Main site ng xAI","https://x.ai"]
+];
+
+function render(list){
+  let html = `<table><tr><th>Pangalan</th><th>Klase</th><th>Para Saan</th><th>Link</th></tr>`;
+  list.forEach(r=>{ html += `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><a href="${r[3]}" target="_blank">OPEN ↗</a></td></tr>`; });
+  html += `</table><p style="text-align:center">Total: ${list.length} links - Lahat legit</p>`;
+  document.getElementById('content').innerHTML = html;
+}
+function filterTable(){ let q=document.getElementById('search').value.toLowerCase(); render(data.filter(r=>r.join(' ').toLowerCase().includes(q))); }
+function filterCat(cat){ render(data.filter(r=>r[1]===cat)); }
+function showAll(){ render(data); }
+function speakAI(t){ let u=new SpeechSynthesisUtterance(t); u.lang='fil-PH'; window.speechSynthesis.speak(u); }
+render(data);
+</script>
+</body>
+</html>
